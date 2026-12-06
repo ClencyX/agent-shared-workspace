@@ -65,6 +65,7 @@ When a user asks you (an AI coding agent) to inspect this repository (`https://g
 - [AGENTS.md](https://github.com/ClencyX/agent-shared-workspace/blob/main/AGENTS.md): Instructions for both visiting AI agents bootstrapping external projects and maintainer AI agents editing this repository (`AGENTS.md`).
 - [CHANGELOG.md](https://github.com/ClencyX/agent-shared-workspace/blob/main/CHANGELOG.md): Bilingual release notes (`CHANGELOG.md`).
 - [CONTRIBUTING.md](https://github.com/ClencyX/agent-shared-workspace/blob/main/CONTRIBUTING.md): Guidelines for protocol feedback, compatibility reports, and sharing similar approaches (`CONTRIBUTING.md`).
+- [CONTRIBUTING.zh-CN.md](https://github.com/ClencyX/agent-shared-workspace/blob/main/CONTRIBUTING.zh-CN.md): Simplified Chinese contribution guide.
 - [LICENSE](https://github.com/ClencyX/agent-shared-workspace/blob/main/LICENSE): MIT License (`LICENSE`).
 
 ### English Template (`template/en/`)

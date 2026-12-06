@@ -119,6 +119,7 @@ agent-shared-workspace/
 ├── README.zh-CN.md                  # Full Simplified Chinese documentation
 ├── CHANGELOG.md                     # Bilingual release history
 ├── CONTRIBUTING.md                  # Contribution & reference-sharing guide
+├── CONTRIBUTING.zh-CN.md            # Simplified Chinese contribution guide
 ├── template/
 │   ├── en/                          # Ready-to-use English template + AGENTS.snippet.md
 │   └── zh-CN/                       # Ready-to-use Chinese template + AGENTS.snippet.md

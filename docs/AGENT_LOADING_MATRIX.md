@@ -116,4 +116,4 @@ Use these patterns to verify a pointer when L3 is needed. Store the actual home-
 
 - Synthetic end-to-end walkthrough: [`../examples/README.md`](../examples/README.md)
 - Architectural trade-offs & community references: [`./LANDSCAPE_AND_REFERENCES.md`](./LANDSCAPE_AND_REFERENCES.md)
-- Contributor & compatibility feedback guide: [`../CONTRIBUTING.md`](../CONTRIBUTING.md)
+- Contributor & compatibility feedback guide: [`../CONTRIBUTING.md`](../CONTRIBUTING.md) · [简体中文贡献指南](../CONTRIBUTING.zh-CN.md)

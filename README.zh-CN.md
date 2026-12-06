@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero%20(Pure%20Markdown)-success.svg)](#架构与协作工作流)
 [![Protocol](https://img.shields.io/badge/Protocol-v1.0-informational.svg)](template/zh-CN/.Shared%20Workspace/%E5%8D%8F%E4%BD%9C%E5%8D%8F%E8%AE%AE.md)
-[![PRs & Discussions Welcome](https://img.shields.io/badge/PRs%20%26%20Discussions-Welcome-brightgreen.svg)](CONTRIBUTING.md)
+[![PRs & Discussions Welcome](https://img.shields.io/badge/PRs%20%26%20Discussions-Welcome-brightgreen.svg)](CONTRIBUTING.zh-CN.md)
 
 一套**零外部依赖**、基于本地 **Markdown 黑板架构（Markdown Blackboard Architecture）** 的**多智能体共享工作空间（Multi-Agent Shared Workspace）**协议。它致力于解决**跨智能体无缝交接（Cross-Agent Handoff）**与**上下文同临时会话/模型彻底解耦（Decoupling Context from Ephemeral Models）**：仅需在宿主项目的 `AGENTS.md`（及 `CLAUDE.md`）中无损挂载一段极简薄指针，即可让 **OpenAI Codex**、**Google Antigravity**、**Claude Code**、**Cursor** 等异构编程智能体在本地 `.Shared Workspace/` 目录中共享已验证进展、只读审查结论与踩坑记录——无需部署后台数据库/MCP 守护进程，也无需编写高耦合的 CLI 互调包装器。
 
@@ -118,7 +118,7 @@ agent-shared-workspace/
 ├── README.md                        # 英文主文档（Primary English Entry）
 ├── README.zh-CN.md                  # 中文完整对等主文档
 ├── CHANGELOG.md                     # 中英双语版本演进记录
-├── CONTRIBUTING.md                  # 社区贡献与同类参考方案推荐指南
+├── CONTRIBUTING.zh-CN.md                  # 社区贡献与同类参考方案推荐指南
 ├── template/
 │   ├── en/                          # 纯英文开箱即用模板包 + AGENTS.snippet.md
 │   └── zh-CN/                       # 简体中文开箱即用模板包 + AGENTS.snippet.md
@@ -199,7 +199,7 @@ agent-shared-workspace/
 - **挑刺、提建议与补充工具实测**：如果你在实际使用中遇到边界缺陷、觉得某条协议可以更精简，或实测了更多智能体工具的加载表现，欢迎直接提交 [协议改进与工具兼容反馈 Issue](.github/ISSUE_TEMPLATE/protocol_feedback.yml) 或发起 Discussion。
 - **推荐其他类似开源项目或优秀思路**：如果你用过、见过或自己写了其他解决多智能体上下文共享的开源项目、文章或实践方案（哪怕思路完全不同，或在特定场景下比本方案更合适），非常欢迎通过 [推荐类似项目或参考方案 Issue](.github/ISSUE_TEMPLATE/share_similar_project.yml) 或 PR 告诉我们，我们将持续整理收录进 [`docs/LANDSCAPE_AND_REFERENCES.md`](docs/LANDSCAPE_AND_REFERENCES.md) 供社区共同参考。
 
-协作贡献细则请参阅 [`CONTRIBUTING.md`](CONTRIBUTING.md)。
+协作贡献细则请参阅 [`CONTRIBUTING.zh-CN.md`](CONTRIBUTING.zh-CN.md)。
 
 ---
 
