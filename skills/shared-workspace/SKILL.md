@@ -49,7 +49,7 @@ When asked to initialize `.Shared Workspace/` in a host repository (`<project-ro
   - Direct user edits and `[Human Note]` / `【人工批注】` directives carry **highest priority**—never revert or silently overwrite them.
   - If target files on disk (e.g., under `src/` or `docs/`) were modified more recently than the latest task log timestamp, inspect live disk files first rather than relying on stale snapshot assumptions.
 
-**Session lookup boundary (protocol v1.2)**
+**Session lookup boundary (protocol v1.0)**
 
 For a routine handoff, use L1 (the global index) to select a task, then read L2 (its snapshot, human notes and chronological log). Start work from L2. L3 is a pointer to the original local session. Never load `.jsonl` or `.jsonl.zst` during routine handoffs. Consult only the relevant turns when a source is marked `[Missing Source / To Verify]`, accounts conflict, or a human asks for the original wording.
 

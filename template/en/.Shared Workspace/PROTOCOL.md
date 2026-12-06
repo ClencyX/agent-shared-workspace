@@ -1,6 +1,6 @@
 # Multi-Agent Shared Workspace Collaboration Protocol (Authoritative Spec)
 
-- **Protocol Version**: `v1.2`
+- **Protocol Version**: `v1.0`
 - **Scope**: `<project-root>/` and all subdirectories/modules within the workspace
 - **Participants**: `User` (repository owner & final decision-maker) and participating AI coding agents (e.g., `Codex`, `Antigravity`, `Claude Code`, `Cursor`, etc.)
 
@@ -152,7 +152,7 @@ Different AI coding tools discover project-level instruction files differently. 
 ## 8. Incremental Protocol Evolution & Maintenance
 
 1. **Direct Human Edits**: `User` may edit `PROTOCOL.md`, `INDEX.md`, or `templates/TASK_TEMPLATE.md` at any time. Agents always follow the latest text on disk regardless of whether the version badge was bumped.
-2. **Agent-Proposed Refinements (No Silent Edits)**: If an Agent spots ambiguity, friction, or tool incompatibility in this protocol, **do not silently rewrite `PROTOCOL.md`**; log the issue and proposed wording under *Proposed Adjustments* below or in `TASK-000`, then update the spec and bump the version (`v1.0` → `v1.1`) once `User` approves.
+2. **Agent-Proposed Refinements (No Silent Edits)**: If an Agent spots ambiguity, friction, or tool incompatibility in this protocol, **do not silently rewrite `PROTOCOL.md`**; log the issue and proposed wording under *Proposed Adjustments* below or in `TASK-000`, then update the spec and bump the version once `User` approves.
 3. **Additive Extensions**: Future optional hooks, worktree conventions, or review checklists can be mounted additively without breaking existing `tasks/TASK-XXX_*.md` records.
 
 ### Proposed Adjustments
@@ -161,5 +161,4 @@ Different AI coding tools discover project-level instruction files differently. 
 ### Changelog
 | Version | Date | Author | Summary |
 | :--- | :--- | :--- | :--- |
-| `v1.2` | 2026-12-06 | Maintainers | Added three context levels, portable session pointers and cold lookup rules. |
-| `v1.0` | `YYYY-MM-DD` | `User` / Bootstrap Agent | Initialized universal Multi-Agent Shared Workspace Protocol (`Read → Work → Sync`, chronological `TASK-ID`s, 7 statuses, 5-tier evidence tags, Two-Zone snapshot + append-only log isolation, and cross-tool entrypoint boundaries). |
+| `v1.0` | 2026-12-06 | Maintainers | Initial protocol covering three context levels, session pointers, task snapshots, append-only logs, human notes and five evidence labels. |

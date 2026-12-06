@@ -13,7 +13,7 @@
 
 Reuse a row for a resumed session. Enter known metadata and leave unknown paths pending. Routine reads stop at L2.
 
-- **Local Rules / Specs**: [PROTOCOL.md](../PROTOCOL.md) (`v1.2`)
+- **Local Rules / Specs**: [PROTOCOL.md](../PROTOCOL.md) (`v1.0`)
 - **Related Task IDs**: Reserved foundation task (project tasks start at `TASK-001` in strict chronological order of first creation)
 - **Last Updated**: `YYYY-MM-DD HH:mm | User`
 
@@ -33,7 +33,7 @@ Reuse a row for a resumed session. Enter known metadata and leave unknown paths 
 ### 1.2 Completed Deliverables & Evidence Paths
 - `[Verified Fact]` Deployed core `.Shared Workspace/` files:
   - Quick guide & wake-up prompt: [README.md](../README.md)
-  - Authoritative collaboration protocol (`v1.2`): [PROTOCOL.md](../PROTOCOL.md)
+  - Authoritative collaboration protocol (`v1.0`): [PROTOCOL.md](../PROTOCOL.md)
   - Global router & active handoff board: [INDEX.md](../INDEX.md)
   - Brownfield onboarding & 5-step acceptance checklist: [MIGRATION_AND_ACCEPTANCE.md](../MIGRATION_AND_ACCEPTANCE.md)
   - Standard single-task template: [templates/TASK_TEMPLATE.md](../templates/TASK_TEMPLATE.md)
@@ -63,5 +63,5 @@ Reuse a row for a resumed session. Enter known metadata and leave unknown paths 
 ### YYYY-MM-DD HH:mm | User | Initialize .Shared Workspace Structure
 - **Context & Input**: Introduced the Multi-Agent Shared Workspace template to decouple project context from ephemeral single-Agent sessions.
 - **Execution & Reasoning**: Placed the `.Shared Workspace/` English protocol, routing index, migration guide, task template, and `TASK-000` bootstrap record at the project root.
-- **Outputs & Tagged Findings**: `[Verified Fact]` Initialized full `.Shared Workspace/` file hierarchy (`v1.2`).
+- **Outputs & Tagged Findings**: `[Verified Fact]` Initialized full `.Shared Workspace/` file hierarchy (`v1.0`).
 - **Verification & Stopping State**: Template files are in place under `Needs Verification`, awaiting root entrypoint merge and first cross-Agent `Read → Work → Sync` verification.

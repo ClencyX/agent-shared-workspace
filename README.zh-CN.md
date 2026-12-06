@@ -4,7 +4,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero%20(Pure%20Markdown)-success.svg)](#架构与协作工作流)
-[![Protocol](https://img.shields.io/badge/Protocol-v1.2-informational.svg)](template/zh-CN/.Shared%20Workspace/%E5%8D%8F%E4%BD%9C%E5%8D%8F%E8%AE%AE.md)
+[![Protocol](https://img.shields.io/badge/Protocol-v1.0-informational.svg)](template/zh-CN/.Shared%20Workspace/%E5%8D%8F%E4%BD%9C%E5%8D%8F%E8%AE%AE.md)
 [![PRs & Discussions Welcome](https://img.shields.io/badge/PRs%20%26%20Discussions-Welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 一套**零外部依赖**、基于本地 **Markdown 黑板架构（Markdown Blackboard Architecture）** 的**多智能体共享工作空间（Multi-Agent Shared Workspace）**协议。它致力于解决**跨智能体无缝交接（Cross-Agent Handoff）**与**上下文同临时会话/模型彻底解耦（Decoupling Context from Ephemeral Models）**：仅需在宿主项目的 `AGENTS.md`（及 `CLAUDE.md`）中无损挂载一段极简薄指针，即可让 **OpenAI Codex**、**Google Antigravity**、**Claude Code**、**Cursor** 等异构编程智能体在本地 `.Shared Workspace/` 目录中共享已验证进展、只读审查结论与踩坑记录——无需部署后台数据库/MCP 守护进程，也无需编写高耦合的 CLI 互调包装器。
@@ -97,7 +97,7 @@ flowchart TD
 ├── src/ ...                         # 你的原有业务与代码目录（零侵入）
 └── .Shared Workspace/               # 独立内聚的多智能体共享工作空间
     ├── README.md                    # 快速导览、一行显式唤醒口令与人工维护说明
-    ├── 协作协议.md                  # 通用协作协议 v1.2（SOP、状态枚举与五级证据规范）
+    ├── 协作协议.md                  # 通用协作协议 v1.0（SOP、状态枚举与五级证据规范）
     ├── 任务总览.md                  # 待接续看板、全局任务注册表与工作区目录地图
     ├── 存量项目接入与迁移指南.md    # 存量中途项目历史会话考古导入规范与五步联调验收表
     ├── templates/
