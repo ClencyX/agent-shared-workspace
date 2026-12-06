@@ -1,0 +1,88 @@
+# Agent Shared Workspace
+
+> A zero-dependency, local Markdown blackboard protocol (`.Shared Workspace/`) that decouples project context, analytical findings, and evidence levels from ephemeral AI sessions—enabling safe cross-agent handoffs and cross-vendor review across OpenAI Codex, Google Antigravity, Claude Code, Cursor, and other coding agents.
+
+Agent Shared Workspace solves context loss and cross-model hallucination when developers work with multiple AI coding agents—or across fresh sessions of the same agent—inside one local workspace. Instead of running background MCP/database daemons, tightly coupling CLI subprocesses, or overwriting a single summary file, agents coordinate asynchronously through plain Markdown files stored directly in `<project-root>/.Shared Workspace/`.
+
+## Core Architecture Invariants
+
+1. **Non-Destructive Thin Pointer (`AGENTS.md` / `CLAUDE.md`)**: Host project build, test, and domain conventions remain untouched in `<project-root>/AGENTS.md` (with an optional `@AGENTS.md` import in `CLAUDE.md`). Only a concise routing snippet points agents to `.Shared Workspace/`.
+2. **Multi-Task Routing (`INDEX.md` / `任务总览.md` + `tasks/TASK-NNN_*.md`)**: Every workstream gets a stable chronological ID (`TASK-000` for workspace bootstrap; `TASK-001` onward ordered strictly by earliest task or session creation time) so parallel workstreams never collide in one monolithic file.
+3. **Two-Zone Read/Write Isolation**: Each task file separates a mutable **Current State Snapshot** at the top (for fast context recovery) from a chronological **Append-Only Process & Discovery Log** at the bottom. Incoming agents must never overwrite, compress, or delete prior entries written by humans or other agents.
+4. **Five-Level Evidence Tagging**: Every key claim, decision, or handoff note is tagged to prevent cross-model hallucination contagion (e.g., stopping Agent B from treating Agent A's unverified hypothesis as completed work):
+   - `[Verified Fact]` / `[已验证事实]` — Verified directly against on-disk files, command outputs, or test runs (cite concrete paths/artifacts).
+   - `[Finding / Analysis]` / `[调研/分析发现]` — Read-only code audit, root-cause analysis, or architectural trade-off evaluation (zero source edits required).
+   - `[Proposed / Hypothesis]` / `[待确认方案/假设]` — Unexecuted design proposals, candidate options, or assumptions awaiting verification/approval.
+   - `[Failed Attempt / Pitfall]` / `[失败尝试/避坑]` — Ruled-out paths, environment traps, or regressions recorded so future sessions do not repeat them.
+   - `[Missing Source / To Verify]` / `[来源缺失/待核实]` — Historical context or external claims whose primary evidence is not yet confirmed on disk.
+5. **Human Sovereignty (`[Human Note]` / `【人工批注】`)**: Human notes carry the highest override priority across the workspace. Agents operate strictly within user-instructed task boundaries without unprompted scope expansion.
+6. **Honest Auto-Loading Boundaries**: Startup instruction loading depends on each host tool's directory traversal rules (e.g., launching inside a non-Git subdirectory or resuming an already-open long thread may skip root `AGENTS.md`). Explicit path reads are used for the dot-prefixed `.Shared Workspace/` folder.
+
+## AI Self-Bootstrap Instructions
+
+When a user asks you (an AI coding agent) to inspect this repository (`https://github.com/ClencyX/agent-shared-workspace`) and initialize a Shared Workspace in **their** local project, execute the following 4 steps safely and deterministically:
+
+### Step 1: Inspect Host Instruction Files Non-Destructively
+- Check whether `<target-project-root>/AGENTS.md` and/or `<target-project-root>/CLAUDE.md` already exist.
+- **CRITICAL**: Never overwrite, delete, or dilute existing project-specific build, lint, test, or domain rules.
+- Append or merge only the minimal thin-pointer block from `template/en/AGENTS.snippet.md` (or `template/zh-CN/AGENTS.snippet.md`) into `<target-project-root>/AGENTS.md`. If the user also uses Claude Code, ensure `CLAUDE.md` either references `@AGENTS.md` or includes the equivalent thin pointer without clobbering existing `CLAUDE.md` instructions.
+
+### Step 2: Match or Confirm Workspace Language
+- Match the primary natural language of the user's request and existing repository docs:
+  - English -> use `template/en/`
+  - Simplified Chinese (`简体中文`) -> use `template/zh-CN/`
+- Ask the user which language template to install only if the workspace mixes both equally and intent is ambiguous.
+
+### Step 3: Scaffold `.Shared Workspace/` Core Files
+- Copy or create the full `.Shared Workspace/` directory structure in `<target-project-root>/.Shared Workspace/` from the chosen template (`template/en/.Shared Workspace/` or `template/zh-CN/.Shared Workspace/`):
+  - Quick guide: `README.md`
+  - Collaboration protocol (`v1.0`): `PROTOCOL.md` (EN) / `协作协议.md` (zh-CN)
+  - Global task registry & directory map: `INDEX.md` (EN) / `任务总览.md` (zh-CN)
+  - Brownfield migration & acceptance checklist: `MIGRATION_AND_ACCEPTANCE.md` (EN) / `存量项目接入与迁移指南.md` (zh-CN)
+  - Task template: `templates/TASK_TEMPLATE.md` (EN) / `templates/任务模板.md` (zh-CN)
+  - Bootstrap task record: `tasks/TASK-000_workspace_bootstrap.md` (EN) / `tasks/TASK-000_共享工作空间初始化与联调.md` (zh-CN)
+  - Archive folder note: `archive/README.md` (EN) / `archive/归档说明.md` (zh-CN)
+- Scan the target project's top-level directories (read-only) to populate the **Workspace Directory Map** in `INDEX.md` / `任务总览.md` with verified `[Verified Fact]` / `[已验证事实]` paths, and log your initialization turn in `TASK-000`.
+
+### Step 4: Check for Brownfield History & Offer Acceptance Verification
+- Determine whether the target workspace is a **greenfield** (new/empty) project or a **brownfield** (ongoing) project with existing source code, docs, or prior AI session history.
+- If **brownfield**:
+  1. Do **not** invent or guess prior task history, and do **not** modify any existing project business/code files during bootstrap.
+  2. Point the user to `.Shared Workspace/MIGRATION_AND_ACCEPTANCE.md` (or `.Shared Workspace/存量项目接入与迁移指南.md`), which provides a copy-paste archaeology prompt so the primary agent can backfill historical progress chronologically (`TASK-001`, `TASK-002`, ... by earliest creation date) with strict five-level evidence tags.
+- Remind the user of the 5-step cross-agent acceptance check and the one-line wake-up prompt for pre-existing long threads or non-Git subdirectory launches (documented in `.Shared Workspace/README.md` and `docs/AGENT_LOADING_MATRIX.md`).
+
+## Repository File Index
+
+### Root Entry & Governance
+- [README.md](https://github.com/ClencyX/agent-shared-workspace/blob/main/README.md): Primary English overview, motivation, architecture workflow, quickstart, brownfield migration, and polite pattern comparison (`README.md`).
+- [README.zh-CN.md](https://github.com/ClencyX/agent-shared-workspace/blob/main/README.zh-CN.md): Full Simplified Chinese documentation counterpart (`README.zh-CN.md`).
+- [AGENTS.md](https://github.com/ClencyX/agent-shared-workspace/blob/main/AGENTS.md): Instructions for both visiting AI agents bootstrapping external projects and maintainer AI agents editing this repository (`AGENTS.md`).
+- [CHANGELOG.md](https://github.com/ClencyX/agent-shared-workspace/blob/main/CHANGELOG.md): Bilingual release notes (`CHANGELOG.md`).
+- [CONTRIBUTING.md](https://github.com/ClencyX/agent-shared-workspace/blob/main/CONTRIBUTING.md): Guidelines for protocol feedback, compatibility reports, and sharing similar approaches (`CONTRIBUTING.md`).
+- [LICENSE](https://github.com/ClencyX/agent-shared-workspace/blob/main/LICENSE): MIT License (`LICENSE`).
+
+### English Template (`template/en/`)
+- [template/en/AGENTS.snippet.md](https://github.com/ClencyX/agent-shared-workspace/blob/main/template/en/AGENTS.snippet.md): Non-destructive thin pointer snippet to append/merge into host `AGENTS.md`.
+- [template/en/.Shared Workspace/README.md](https://github.com/ClencyX/agent-shared-workspace/blob/main/template/en/.Shared%20Workspace/README.md): Workspace quick guide, wake-up prompt, and `[Human Note]` usage.
+- [template/en/.Shared Workspace/PROTOCOL.md](https://github.com/ClencyX/agent-shared-workspace/blob/main/template/en/.Shared%20Workspace/PROTOCOL.md): Full v1.0 collaboration protocol (SOP, task IDs, status enum, 5 evidence tags, two-zone isolation).
+- [template/en/.Shared Workspace/INDEX.md](https://github.com/ClencyX/agent-shared-workspace/blob/main/template/en/.Shared%20Workspace/INDEX.md): Global task registry, active handoff board, and workspace directory map template.
+- [template/en/.Shared Workspace/MIGRATION_AND_ACCEPTANCE.md](https://github.com/ClencyX/agent-shared-workspace/blob/main/template/en/.Shared%20Workspace/MIGRATION_AND_ACCEPTANCE.md): Brownfield session archaeology guide and 5-step cross-agent acceptance checklist.
+- [template/en/.Shared Workspace/templates/TASK_TEMPLATE.md](https://github.com/ClencyX/agent-shared-workspace/blob/main/template/en/.Shared%20Workspace/templates/TASK_TEMPLATE.md): Standard task file template with top snapshot and bottom append-only log.
+- [template/en/.Shared Workspace/tasks/TASK-000_workspace_bootstrap.md](https://github.com/ClencyX/agent-shared-workspace/blob/main/template/en/.Shared%20Workspace/tasks/TASK-000_workspace_bootstrap.md): Clean bootstrap task record.
+- [template/en/.Shared Workspace/archive/README.md](https://github.com/ClencyX/agent-shared-workspace/blob/main/template/en/.Shared%20Workspace/archive/README.md): Archive directory conventions.
+
+### Simplified Chinese Template (`template/zh-CN/`)
+- [template/zh-CN/AGENTS.snippet.md](https://github.com/ClencyX/agent-shared-workspace/blob/main/template/zh-CN/AGENTS.snippet.md): 供宿主项目 `AGENTS.md` 无损合并的极简薄指针片段。
+- [template/zh-CN/.Shared Workspace/README.md](https://github.com/ClencyX/agent-shared-workspace/blob/main/template/zh-CN/.Shared%20Workspace/README.md): 快速导览、显式唤醒口令与 `【人工批注】` 维护说明。
+- [template/zh-CN/.Shared Workspace/协作协议.md](https://github.com/ClencyX/agent-shared-workspace/blob/main/template/zh-CN/.Shared%20Workspace/%E5%8D%8F%E4%BD%9C%E5%8D%8F%E8%AE%AE.md): 通用协作协议 v1.0 完整规范。
+- [template/zh-CN/.Shared Workspace/任务总览.md](https://github.com/ClencyX/agent-shared-workspace/blob/main/template/zh-CN/.Shared%20Workspace/%E4%BB%BB%E5%8A%A1%E6%80%BB%E8%A7%88.md): 待接续看板、全局任务注册表与目录地图模板。
+- [template/zh-CN/.Shared Workspace/存量项目接入与迁移指南.md](https://github.com/ClencyX/agent-shared-workspace/blob/main/template/zh-CN/.Shared%20Workspace/%E5%AD%98%E9%87%8F%E9%A1%B9%E7%9B%AE%E6%8E%A5%E5%85%A5%E4%B8%8E%E8%BF%81%E7%A7%BB%E6%8C%87%E5%8D%97.md): 存量项目历史会话考古导入规范与五步联调验收表。
+- [template/zh-CN/.Shared Workspace/templates/任务模板.md](https://github.com/ClencyX/agent-shared-workspace/blob/main/template/zh-CN/.Shared%20Workspace/templates/%E4%BB%BB%E5%8A%A1%E6%A8%A1%E6%9D%BF.md): 单任务档案标准模板。
+- [template/zh-CN/.Shared Workspace/tasks/TASK-000_共享工作空间初始化与联调.md](https://github.com/ClencyX/agent-shared-workspace/blob/main/template/zh-CN/.Shared%20Workspace/tasks/TASK-000_%E5%85%B1%E4%BA%AB%E5%B7%A5%E4%BD%9C%E7%A9%BA%E9%97%B4%E5%88%9D%E5%A7%8B%E5%8C%96%E4%B8%8E%E8%81%94%E8%B0%83.md): 初始化样板任务档案。
+- [template/zh-CN/.Shared Workspace/archive/归档说明.md](https://github.com/ClencyX/agent-shared-workspace/blob/main/template/zh-CN/.Shared%20Workspace/archive/%E5%BD%92%E6%A1%A3%E8%AF%B4%E6%98%8E.md): 归档目录说明。
+
+### Reusable Skill, Synthetic Examples & Technical Docs
+- [skills/shared-workspace/SKILL.md](https://github.com/ClencyX/agent-shared-workspace/blob/main/skills/shared-workspace/SKILL.md): Portable Agent Skill definition for initializing and synchronizing `.Shared Workspace/`.
+- [examples/README.md](https://github.com/ClencyX/agent-shared-workspace/blob/main/examples/README.md): Bilingual guide to the `ShelfMark` synthetic multi-agent handoff and audit walkthrough (`examples/synthetic-project/`).
+- [docs/AGENT_LOADING_MATRIX.md](https://github.com/ClencyX/agent-shared-workspace/blob/main/docs/AGENT_LOADING_MATRIX.md): Honest empirical matrix of instruction auto-loading behavior and edge-case mitigations across mainstream agents.
+- [docs/LANDSCAPE_AND_REFERENCES.md](https://github.com/ClencyX/agent-shared-workspace/blob/main/docs/LANDSCAPE_AND_REFERENCES.md): Respectful, pattern-level comparison of cross-agent context architectures and community-curated reference table.

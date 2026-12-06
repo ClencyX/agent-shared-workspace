@@ -1,0 +1,28 @@
+# OS & File Manager Metadata
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Editor & Temporary Backup Files
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+
+# Optional Local Runtime Scratch
+__pycache__/
+*.py[cod]
+.env
+.env.local
+
+# Keep tracked .Shared Workspace directories in templates and examples intact
+!template/**/.Shared Workspace/
+!template/**/.Shared Workspace/**
+!examples/**/.Shared Workspace/
+!examples/**/.Shared Workspace/**

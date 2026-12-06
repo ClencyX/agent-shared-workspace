@@ -1,0 +1,47 @@
+name: "Share a Similar Project or Reference Approach / 推荐类似项目或参考方案"
+description: "Share an open-source project, article, or workflow for cross-agent context & collaboration / 分享跨 Agent 协作、记忆管理或上下文交接的同类项目、文章或优秀方案"
+title: "[Reference] "
+labels: ["community-reference", "landscape"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Welcome! / 热烈欢迎推荐分享！**
+        We believe in learning openly across the ecosystem rather than building in a silo. Whether it is your own open-source project, a tool you love using, or an insightful blog post—even if it outperforms `.Shared Workspace` in specific scenarios—just fill in the 3 short fields below and we will gladly list it in [`docs/LANDSCAPE_AND_REFERENCES.md`](https://github.com/ClencyX/agent-shared-workspace/blob/main/docs/LANDSCAPE_AND_REFERENCES.md)!
+        我们主张开放互鉴、不闭门造车。无论是你自己的开源项目、日常爱用的同类工具，还是一篇有启发的技术文章（哪怕它在特定场景下优于本方案），只需简单填写下方 3 项即可分享收录！
+
+  - type: input
+    id: link
+    attributes:
+      label: "1. Project Repository or Article Link / 项目仓库或文章链接"
+      description: "URL to the GitHub repo, documentation, paper, or blog post."
+      placeholder: "https://github.com/owner/project-name"
+    validations:
+      required: true
+
+  - type: textarea
+    id: core_idea
+    attributes:
+      label: "2. Core Idea in 1–3 Sentences / 核心思路简述（1～3 句话）"
+      description: "How does it manage context, tasks, or multi-agent collaboration? (e.g., MCP server, local SQLite/graph DB, task DAG CLI, Markdown spec, etc.)"
+      placeholder: "Briefly describe its core mechanism and workflow..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: strengths
+    attributes:
+      label: "3. What Makes It Shine / 值得借鉴之处与最佳适用场景"
+      description: "Where does this approach excel, or what problem does it solve particularly well?"
+      placeholder: "e.g., Great fuzzy semantic recall across 50+ repos / Strict automated subtask orchestration / Zero-config Git hook integration..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: "4. Optional Notes or Complementary Tips / 补充说明或互补搭配建议（选填）"
+      description: "Any trade-offs to be aware of, or ideas on combining it with `.Shared Workspace`?"
+      placeholder: "Optional..."
+    validations:
+      required: false

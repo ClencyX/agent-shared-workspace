@@ -1,0 +1,50 @@
+name: "Protocol Critique, Edge Case & Tool Compatibility / 协议改进与工具兼容反馈"
+description: "Report real-world protocol edge cases, agent loading quirks, or template improvements / 反馈多智能体协作失效案例、各编程 Agent 加载兼容性实测或协议改进建议"
+title: "[Feedback] "
+labels: ["protocol-feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Honest feedback makes the protocol stronger! / 欢迎真实踩坑与犀利批评！**
+        Use this template to report cases where an agent bypassed `.Shared Workspace` rules, share real-world loading behavior on a coding agent/IDE, or propose refinements to the template structure and epistemic tags.
+        如果你在实际使用中发现某个 Agent 未按预期加载规则、篡改了只追加日志、混淆了证据分级，或有更省 Token 的模板改进建议，欢迎在此反馈！
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: "1. Feedback Type / 反馈类型"
+      options:
+        - "Agent Loading & Compatibility Report / Agent 引导加载与工具兼容性实测"
+        - "Protocol Failure Mode or Edge Case / 协议失效场景或边界问题（如覆盖日志、忽略 Human Note 等）"
+        - "Template & Epistemic Tag Critique / 模板结构、路由机制或五级证据标签改进建议"
+        - "Documentation or Example Fix / 文档勘误、链接修复或示例补充"
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: "2. Coding Agent(s), OS & Workspace Type / 涉及的 Agent 工具、操作系统与目录类型"
+      description: "e.g., Codex CLI v0.x + Antigravity on Windows 11 (non-Git directory, launched from root)"
+      placeholder: "Agent name/version, OS, Git repo vs. plain folder, root vs. subdirectory launch..."
+    validations:
+      required: false
+
+  - type: textarea
+    id: details
+    attributes:
+      label: "3. Observation, Edge Case, or Proposed Improvement / 具体现象、复现场景或改进建议"
+      description: "Please sanitize any private project names or personal paths before posting. / 提交前请留意脱敏内部项目词与个人路径。"
+      placeholder: "Describe what happened (expected vs. actual agent behavior) or what change you suggest and why..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: workaround
+    attributes:
+      label: "4. Workaround or Suggested Wording Fix / 你的临时绕行解法或提示词修改建议（选填）"
+      description: "If you found a prompt tweak or workflow adjustment that solved the issue, share it here!"
+      placeholder: "Optional..."
+    validations:
+      required: false
