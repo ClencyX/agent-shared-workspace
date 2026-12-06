@@ -101,6 +101,17 @@ Whenever you are in doubt—launching from an unfamiliar tool, resuming inside a
 
 ---
 
+## Local session files / 本地原始会话位置
+
+Use these patterns to verify a pointer when L3 is needed. Store the actual home-relative filename. 名称、配置和保留策略可能因客户端而异。日常交接止于 L2。
+
+| Tool / 工具 | Typical local lookup / 常见位置 | Verification / 核对依据 |
+| --- | --- | --- |
+| Codex | `~/.codex/sessions/YYYY/MM/DD/rollout-*.jsonl` · `~/.codex/archived_sessions/rollout-*.jsonl` | Match the ID and actual suffix, including `.zst` where present. 自定义 `CODEX_HOME` 时以实际目录为准。[Rollout source](https://github.com/openai/codex/blob/main/codex-rs/rollout/src/lib.rs) |
+| Claude Code | `~/.claude/projects/<encoded-project>/<session-id>.jsonl` | Check the active profile and project directory. 以当前配置与项目目录为准。[Session storage](https://code.claude.com/docs/en/how-claude-code-works) |
+| Antigravity | `~/.gemini/antigravity/brain/<id>/.system_generated/logs/transcript.jsonl` | App layout shown. IDE/CLI data roots can differ. 核对当前宿主报告的 `transcriptPath`。[Hook fields](https://antigravity.google/docs/hooks) |
+| Cursor | `~/.cursor/projects/<project>/agent-transcripts/<id>/<id>.jsonl` | Common local layout when transcripts exist. 以可用的 `transcript_path` 为准。仅云端记录时留待核。[Hook support](https://cursor.com/docs/release-notes) |
+
 ## Related Documentation / 相关文档
 
 - Synthetic end-to-end walkthrough: [`../examples/README.md`](../examples/README.md)

@@ -49,6 +49,12 @@ When asked to initialize `.Shared Workspace/` in a host repository (`<project-ro
   - Direct user edits and `[Human Note]` / `【人工批注】` directives carry **highest priority**—never revert or silently overwrite them.
   - If target files on disk (e.g., under `src/` or `docs/`) were modified more recently than the latest task log timestamp, inspect live disk files first rather than relying on stale snapshot assumptions.
 
+**Session lookup boundary (protocol v1.2)**
+
+For a routine handoff, use L1 (the global index) to select a task, then read L2 (its snapshot, human notes and chronological log). Start work from L2. L3 is a pointer to the original local session. Never load `.jsonl` or `.jsonl.zst` during routine handoffs. Consult only the relevant turns when a source is marked `[Missing Source / To Verify]`, accounts conflict, or a human asks for the original wording.
+
+In the task header, add one Session index row per related conversation. Record the tool, UI title (or label a first-turn summary), and the actual file under `~/` or `%USERPROFILE%`. Reuse the row when a thread resumes. Identify corroborating sessions as such. If the host has no title yet or the sandbox limits access, record the known ID, `[Title pending]` or `[Path unverified]`. Fill gaps when evidence is available within existing permissions. When Codex archives a session, match its ID in `archived_sessions/` and refresh the pointer. Another machine may lack the original file.
+
 ### Step 2: Work (Respect Scope & Host Conventions)
 - Respect turn boundaries: if the user asks for research, code review, or diagnosis only, keep host source files strictly read-only.
 - Follow all host repository coding standards, test requirements, and local rules alongside `.Shared Workspace/` rules.

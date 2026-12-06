@@ -80,6 +80,10 @@ After creating `tasks/TASK-001` through `tasks/TASK-0XX`:
 
 ---
 
+### Backfilling the session index
+
+Match session IDs to task evidence before consulting read-only title metadata and checking actual filenames. Account for archives, compression, resumed threads and sessions spanning tasks. A passing reference does not establish ownership. Label corroborating evidence and missing first sessions. Preview bulk changes, restrict writes to the header index, and compare the snapshot, human notes and log byte for byte. Re-read after concurrent edits. Routine handoffs stop at L2. The protocol defines when L3 can be consulted.
+
 ## 4. First Cross-Agent 5-Step Acceptance Checklist
 
 To verify that multi-Agent collaboration works end-to-end in your real environment (beyond static docs), walk through these five steps and flip `[ ]` to `[x]` with brief notes as each passes:

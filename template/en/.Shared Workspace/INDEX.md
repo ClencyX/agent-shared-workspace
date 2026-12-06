@@ -13,7 +13,7 @@
 
 | Priority | Task ID | Next Owner / Decision Maker | Current Action Item & Handoff Context | Link |
 | :--- | :--- | :--- | :--- | :--- |
-| **High** | `TASK-000` | `User` / Primary Agent | `.Shared Workspace` structure and `v1.0` protocol initialized. Greenfield projects can start `TASK-001` directly; brownfield projects should follow [MIGRATION_AND_ACCEPTANCE.md](MIGRATION_AND_ACCEPTANCE.md) to import history and run the 5-step acceptance check. | [TASK-000](tasks/TASK-000_workspace_bootstrap.md) |
+| **High** | `TASK-000` | `User` / Primary Agent | `.Shared Workspace` structure and `v1.2` protocol initialized. Greenfield projects can start `TASK-001` directly; brownfield projects should follow [MIGRATION_AND_ACCEPTANCE.md](MIGRATION_AND_ACCEPTANCE.md) to import history and run the 5-step acceptance check. | [TASK-000](tasks/TASK-000_workspace_bootstrap.md) |
 
 ---
 
@@ -23,7 +23,7 @@
 
 | Task ID | First Created | Task Title & Record | Related Paths / Entrypoints | Status | Last Updated | Progress Summary & Next Step |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `TASK-000` | `YYYY-MM-DD HH:mm` | [Workspace Bootstrap & Verification](tasks/TASK-000_workspace_bootstrap.md) | `.Shared Workspace/`, `AGENTS.md` | `Needs Verification` | `YYYY-MM-DD HH:mm \| User` | Initialized `.Shared Workspace` directory layout and `PROTOCOL.md` (`v1.0`). Pending root entrypoint check and cross-Agent `Read → Work → Sync` verification. |
+| `TASK-000` | `YYYY-MM-DD HH:mm` | [Workspace Bootstrap & Verification](tasks/TASK-000_workspace_bootstrap.md) | `.Shared Workspace/`, `AGENTS.md` | `Needs Verification` | `YYYY-MM-DD HH:mm \| User` | Initialized `.Shared Workspace` directory layout and `PROTOCOL.md` (`v1.2`). Pending root entrypoint check and cross-Agent `Read → Work → Sync` verification. |
 
 ---
 

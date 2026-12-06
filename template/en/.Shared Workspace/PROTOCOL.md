@@ -1,6 +1,6 @@
 # Multi-Agent Shared Workspace Collaboration Protocol (Authoritative Spec)
 
-- **Protocol Version**: `v1.0`
+- **Protocol Version**: `v1.2`
 - **Scope**: `<project-root>/` and all subdirectories/modules within the workspace
 - **Participants**: `User` (repository owner & final decision-maker) and participating AI coding agents (e.g., `Codex`, `Antigravity`, `Claude Code`, `Cursor`, etc.)
 
@@ -41,6 +41,19 @@ The workspace pairs a lightweight global routing index with complete, uncompress
 > **Dot-Directory Explicit Path Tip**: Because `.Shared Workspace` starts with a leading dot (`.`) and contains a space, default search filters in CLI tools (`rg`, `fd`, `grep`) and IDE file indexers may skip hidden/dot directories. Agents should read files via **explicit paths** (e.g., `.Shared Workspace/INDEX.md`), and pass `".Shared Workspace"` explicitly (quoted) whenever searching inside this directory.
 
 ---
+
+### Three levels of context and the session index
+
+For a routine handoff, use L1 (the global index) to select a task, then read L2 (its snapshot, human notes and chronological log). Start work from L2. L3 is a pointer to the original local session. Never load `.jsonl` or `.jsonl.zst` during routine handoffs. Consult only the relevant turns when a source is marked `[Missing Source / To Verify]`, accounts conflict, or a human asks for the original wording.
+
+In the task header, add one Session index row per related conversation. Record the tool, UI title (or label a first-turn summary), and the actual file under `~/` or `%USERPROFILE%`. Reuse the row when a thread resumes. Identify corroborating sessions as such. If the host has no title yet or the sandbox limits access, record the known ID, `[Title pending]` or `[Path unverified]`. Fill gaps when evidence is available within existing permissions. When Codex archives a session, match its ID in `archived_sessions/` and refresh the pointer. Another machine may lack the original file.
+
+| Tool | Typical local transcript or lookup rule |
+| --- | --- |
+| Codex | `~/.codex/sessions/YYYY/MM/DD/rollout-*.jsonl` or `~/.codex/archived_sessions/rollout-*.jsonl`. Check the configured home and the exact suffix, including `.zst`. |
+| Claude Code | `~/.claude/projects/<encoded-project>/<session-id>.jsonl` under the active profile. |
+| Antigravity | App default: `~/.gemini/antigravity/brain/<id>/.system_generated/logs/transcript.jsonl`. The IDE and CLI may have separate roots. Use the host's `transcriptPath`. |
+| Cursor | A common local layout is `~/.cursor/projects/<project>/agent-transcripts/<id>/<id>.jsonl`. Use the host's `transcript_path` when available. Cloud-only sessions may have no local file. |
 
 ## 3. Standard Operating Procedure (SOP)
 
@@ -148,4 +161,5 @@ Different AI coding tools discover project-level instruction files differently. 
 ### Changelog
 | Version | Date | Author | Summary |
 | :--- | :--- | :--- | :--- |
+| `v1.2` | 2026-12-06 | Maintainers | Added three context levels, portable session pointers and cold lookup rules. |
 | `v1.0` | `YYYY-MM-DD` | `User` / Bootstrap Agent | Initialized universal Multi-Agent Shared Workspace Protocol (`Read → Work → Sync`, chronological `TASK-ID`s, 7 statuses, 5-tier evidence tags, Two-Zone snapshot + append-only log isolation, and cross-tool entrypoint boundaries). |

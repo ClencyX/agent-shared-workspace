@@ -18,6 +18,12 @@ Agent Shared Workspace solves context loss and cross-model hallucination when de
 5. **Human Sovereignty (`[Human Note]` / `【人工批注】`)**: Human notes carry the highest override priority across the workspace. Agents operate strictly within user-instructed task boundaries without unprompted scope expansion.
 6. **Honest Auto-Loading Boundaries**: Startup instruction loading depends on each host tool's directory traversal rules (e.g., launching inside a non-Git subdirectory or resuming an already-open long thread may skip root `AGENTS.md`). Explicit path reads are used for the dot-prefixed `.Shared Workspace/` folder.
 
+### Session pointers (protocol v1.2)
+
+For a routine handoff, use L1 (the global index) to select a task, then read L2 (its snapshot, human notes and chronological log). Start work from L2. L3 is a pointer to the original local session. Never load `.jsonl` or `.jsonl.zst` during routine handoffs. Consult only the relevant turns when a source is marked `[Missing Source / To Verify]`, accounts conflict, or a human asks for the original wording.
+
+In the task header, add one Session index row per related conversation. Record the tool, UI title (or label a first-turn summary), and the actual file under `~/` or `%USERPROFILE%`. Reuse the row when a thread resumes. Identify corroborating sessions as such. If the host has no title yet or the sandbox limits access, record the known ID, `[Title pending]` or `[Path unverified]`. Fill gaps when evidence is available within existing permissions. When Codex archives a session, match its ID in `archived_sessions/` and refresh the pointer. Another machine may lack the original file.
+
 ## AI Self-Bootstrap Instructions
 
 When a user asks you (an AI coding agent) to inspect this repository (`https://github.com/ClencyX/agent-shared-workspace`) and initialize a Shared Workspace in **their** local project, execute the following 4 steps safely and deterministically:
@@ -36,7 +42,7 @@ When a user asks you (an AI coding agent) to inspect this repository (`https://g
 ### Step 3: Scaffold `.Shared Workspace/` Core Files
 - Copy or create the full `.Shared Workspace/` directory structure in `<target-project-root>/.Shared Workspace/` from the chosen template (`template/en/.Shared Workspace/` or `template/zh-CN/.Shared Workspace/`):
   - Quick guide: `README.md`
-  - Collaboration protocol (`v1.0`): `PROTOCOL.md` (EN) / `协作协议.md` (zh-CN)
+  - Collaboration protocol (`v1.2`): `PROTOCOL.md` (EN) / `协作协议.md` (zh-CN)
   - Global task registry & directory map: `INDEX.md` (EN) / `任务总览.md` (zh-CN)
   - Brownfield migration & acceptance checklist: `MIGRATION_AND_ACCEPTANCE.md` (EN) / `存量项目接入与迁移指南.md` (zh-CN)
   - Task template: `templates/TASK_TEMPLATE.md` (EN) / `templates/任务模板.md` (zh-CN)
@@ -64,7 +70,7 @@ When a user asks you (an AI coding agent) to inspect this repository (`https://g
 ### English Template (`template/en/`)
 - [template/en/AGENTS.snippet.md](https://github.com/ClencyX/agent-shared-workspace/blob/main/template/en/AGENTS.snippet.md): Non-destructive thin pointer snippet to append/merge into host `AGENTS.md`.
 - [template/en/.Shared Workspace/README.md](https://github.com/ClencyX/agent-shared-workspace/blob/main/template/en/.Shared%20Workspace/README.md): Workspace quick guide, wake-up prompt, and `[Human Note]` usage.
-- [template/en/.Shared Workspace/PROTOCOL.md](https://github.com/ClencyX/agent-shared-workspace/blob/main/template/en/.Shared%20Workspace/PROTOCOL.md): Full v1.0 collaboration protocol (SOP, task IDs, status enum, 5 evidence tags, two-zone isolation).
+- [template/en/.Shared Workspace/PROTOCOL.md](https://github.com/ClencyX/agent-shared-workspace/blob/main/template/en/.Shared%20Workspace/PROTOCOL.md): Full v1.2 collaboration protocol (SOP, task IDs, status enum, 5 evidence tags, two-zone isolation).
 - [template/en/.Shared Workspace/INDEX.md](https://github.com/ClencyX/agent-shared-workspace/blob/main/template/en/.Shared%20Workspace/INDEX.md): Global task registry, active handoff board, and workspace directory map template.
 - [template/en/.Shared Workspace/MIGRATION_AND_ACCEPTANCE.md](https://github.com/ClencyX/agent-shared-workspace/blob/main/template/en/.Shared%20Workspace/MIGRATION_AND_ACCEPTANCE.md): Brownfield session archaeology guide and 5-step cross-agent acceptance checklist.
 - [template/en/.Shared Workspace/templates/TASK_TEMPLATE.md](https://github.com/ClencyX/agent-shared-workspace/blob/main/template/en/.Shared%20Workspace/templates/TASK_TEMPLATE.md): Standard task file template with top snapshot and bottom append-only log.
@@ -74,7 +80,7 @@ When a user asks you (an AI coding agent) to inspect this repository (`https://g
 ### Simplified Chinese Template (`template/zh-CN/`)
 - [template/zh-CN/AGENTS.snippet.md](https://github.com/ClencyX/agent-shared-workspace/blob/main/template/zh-CN/AGENTS.snippet.md): 供宿主项目 `AGENTS.md` 无损合并的极简薄指针片段。
 - [template/zh-CN/.Shared Workspace/README.md](https://github.com/ClencyX/agent-shared-workspace/blob/main/template/zh-CN/.Shared%20Workspace/README.md): 快速导览、显式唤醒口令与 `【人工批注】` 维护说明。
-- [template/zh-CN/.Shared Workspace/协作协议.md](https://github.com/ClencyX/agent-shared-workspace/blob/main/template/zh-CN/.Shared%20Workspace/%E5%8D%8F%E4%BD%9C%E5%8D%8F%E8%AE%AE.md): 通用协作协议 v1.0 完整规范。
+- [template/zh-CN/.Shared Workspace/协作协议.md](https://github.com/ClencyX/agent-shared-workspace/blob/main/template/zh-CN/.Shared%20Workspace/%E5%8D%8F%E4%BD%9C%E5%8D%8F%E8%AE%AE.md): 通用协作协议 v1.2 完整规范。
 - [template/zh-CN/.Shared Workspace/任务总览.md](https://github.com/ClencyX/agent-shared-workspace/blob/main/template/zh-CN/.Shared%20Workspace/%E4%BB%BB%E5%8A%A1%E6%80%BB%E8%A7%88.md): 待接续看板、全局任务注册表与目录地图模板。
 - [template/zh-CN/.Shared Workspace/存量项目接入与迁移指南.md](https://github.com/ClencyX/agent-shared-workspace/blob/main/template/zh-CN/.Shared%20Workspace/%E5%AD%98%E9%87%8F%E9%A1%B9%E7%9B%AE%E6%8E%A5%E5%85%A5%E4%B8%8E%E8%BF%81%E7%A7%BB%E6%8C%87%E5%8D%97.md): 存量项目历史会话考古导入规范与五步联调验收表。
 - [template/zh-CN/.Shared Workspace/templates/任务模板.md](https://github.com/ClencyX/agent-shared-workspace/blob/main/template/zh-CN/.Shared%20Workspace/templates/%E4%BB%BB%E5%8A%A1%E6%A8%A1%E6%9D%BF.md): 单任务档案标准模板。

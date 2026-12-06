@@ -34,6 +34,8 @@ File: [`TASK-002_workspace_relocation_audit.md`](./synthetic-project/.Shared%20W
 
 ---
 
+The example index is L1. The two task chronicles are L2. Their header rows illustrate L3 using fictional titles and paths. 本示例的会话标题与路径均为虚构，阅读演示只需总览与任务档案。
+
 ## Recommended Reading Order / 推荐阅读顺序
 
 1. [`synthetic-project/AGENTS.md`](./synthetic-project/AGENTS.md) — See how existing project build/test rules coexist non-destructively with a thin `.Shared Workspace` pointer. / 查看宿主项目原有构建测试规范如何与 `.Shared Workspace` 薄指针无损共存。

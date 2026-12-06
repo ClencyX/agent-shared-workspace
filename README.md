@@ -4,7 +4,7 @@ English | [简体中文](README.zh-CN.md)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero%20(Pure%20Markdown)-success.svg)](#architecture--workflow)
-[![Protocol](https://img.shields.io/badge/Protocol-v1.0-informational.svg)](template/en/.Shared%20Workspace/PROTOCOL.md)
+[![Protocol](https://img.shields.io/badge/Protocol-v1.2-informational.svg)](template/en/.Shared%20Workspace/PROTOCOL.md)
 [![PRs & Discussions Welcome](https://img.shields.io/badge/PRs%20%26%20Discussions-Welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 A zero-dependency **Multi-Agent Shared Workspace** protocol built on a local **Markdown Blackboard Architecture** (`.Shared Workspace/`). Designed for reliable **Cross-Agent Handoff** and **Decoupling Context from Ephemeral Models**, it mounts non-destructively via thin pointers in `AGENTS.md` and `CLAUDE.md` so heterogeneous coding agents—such as **OpenAI Codex**, **Google Antigravity**, **Claude Code**, and **Cursor**—can share verified state, read-only review findings, and dead-end pitfalls on disk without background daemons or CLI wrapper coupling.
@@ -133,6 +133,10 @@ agent-shared-workspace/
 ```
 
 ---
+
+### How far to read during a handoff
+
+Use **L1, the global index**, to select a task. Read **L2, its task chronicle**, for the current snapshot, human notes and log. Access **L3, the local original session**, only for missing evidence, conflicting accounts or a human request for exact wording. The task header records the tool, title or summary, and home-relative path. See the [loading matrix](docs/AGENT_LOADING_MATRIX.md) for common locations.
 
 ## Quickstart (3 Zero-Friction Ways)
 

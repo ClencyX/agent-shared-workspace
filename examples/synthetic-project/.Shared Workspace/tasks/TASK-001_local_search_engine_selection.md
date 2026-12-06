@@ -6,6 +6,13 @@
 - **Last Updated**: `2026-03-14 14:46 UTC`
 - **Participants**: `Codex` (Proposal & Implementation), `Antigravity` (Read-Only Peer Review), `Maintainer` (Decision)
 
+**Session index (synthetic)**
+
+| Tool | UI title | Local transcript path |
+| --- | --- | --- |
+| Codex | Implement bookmark search | `~/.codex/sessions/2026/03/14/rollout-2026-03-14T09-00-00-00000000-0000-4000-8000-000000000001.jsonl` |
+| Antigravity | Review local search scope | `~/.gemini/antigravity/brain/00000000-0000-4000-9000-000000000001/.system_generated/logs/transcript.jsonl` |
+
 ---
 
 ## Human Notes (Highest Priority Override)

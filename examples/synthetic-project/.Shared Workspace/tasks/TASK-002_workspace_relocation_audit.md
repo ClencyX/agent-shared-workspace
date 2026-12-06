@@ -6,6 +6,13 @@
 - **Last Updated**: `2026-03-18 09:24 UTC`
 - **Participants**: `Antigravity` (Coupling Inventory & Relocation Execution), `Codex` (Independent Read-Only SHA-256 Cross-Audit), `Maintainer`
 
+**Session index (synthetic)**
+
+| Tool | UI title | Local transcript path |
+| --- | --- | --- |
+| Codex | Verify the ShelfMark relocation manifest | `~/.codex/sessions/2026/03/18/rollout-2026-03-18T09-00-00-00000000-0000-4000-8000-000000000002.jsonl` |
+| Antigravity | Plan the ShelfMark workspace move | `~/.gemini/antigravity/brain/00000000-0000-4000-9000-000000000002/.system_generated/logs/transcript.jsonl` |
+
 ---
 
 ## Human Notes (Highest Priority Override)

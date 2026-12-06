@@ -4,7 +4,15 @@
 - **First Created**: `YYYY-MM-DD HH:mm` *(Timestamp of earliest session start or task inception)*
 - **Current Status**: `In Progress` *(Valid: Pending / In Progress / Needs Verification / Blocked / Ongoing / Completed / On Hold)*
 - **Related Project Paths**: `../../src/<module>/`, `../../docs/<spec>.md`
-- **Related Session IDs**: `None` *(Optional session UUIDs or branch names for traceability)*
+
+**Session index**
+
+| Tool | UI title or first-turn summary | Local transcript path |
+| --- | --- | --- |
+| [Tool pending] | [Title pending] | [Path unverified, enter known ID if available] |
+
+Reuse a row for a resumed session. Enter known metadata and leave unknown paths pending. Routine reads stop at L2.
+
 - **Local Rules / Specs**: `None` *(If applicable, e.g., `../../packages/web/AGENTS.md`)*
 - **Related Task IDs**: `None` *(Upstream/downstream task links, e.g., `TASK-001`)*
 - **Last Updated**: `YYYY-MM-DD HH:mm | <Codex / Antigravity / Claude Code / Cursor / User>`

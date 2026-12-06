@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.2.0 (2026-12-06)
+
+### What's new
+
+- Protocol v1.2 defines three levels of context. Use the global index and task chronicle for handoffs. Consult the original local session only to resolve an evidence gap, conflicting details or a human request for exact wording.
+- Both template kits now include a session index with tool, UI title or first-turn summary, and a home-relative path. The migration guides cover resumed and archived sessions, missing metadata and header-only backfills.
+- The loading matrix documents common local transcript locations for four agents. Two ShelfMark tasks demonstrate synthetic pointers.
+
+---
+
+### 更新内容
+
+- 协议 v1.2 明确三级上下文。日常接手只读任务总览和任务编年史，遇到来源缺失、细节冲突或人工要求核对原话时才按需查原始会话。
+- 中英文模板新增工具、会话标题或首轮摘要、主目录相对路径三列索引。迁移指南补充续写、归档、缺项标记和只改头部的回填校验。
+- 加载矩阵列出四种工具的常见本地会话位置，两份 ShelfMark 任务展示合成路径。
+
 ## v0.1.0 (2026-12-06)
 
 ### What's new
